@@ -6,7 +6,8 @@
 namespace SRT
 {
     class ray{
-        public: 
+        public:
+            ray(); 
             ray(const SVec<double> &point1,const SVec<double> &point2);
             SVec<double> GetPoint1() const;
             SVec<double> GetPoint2() const;

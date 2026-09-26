@@ -39,6 +39,16 @@ bool Rmake::_Init()
 
     img.initialize(1280, 720, renderer);
 
+    SDL_SetRenderDrawColor(renderer, 0,0,0,0);
+    SDL_RenderClear(renderer);
+
+    p_scene.render(img);
+
+    img.display();
+
+    SDL_RenderPresent(renderer);
+
+    /*
     //cam class
     SRT::camera test;
     test.setPosition(SVec<double>(std::vector<double>{0.0,0.0,0.0}));
@@ -61,7 +71,7 @@ bool Rmake::_Init()
     printVec(screenU);
     std::cout << "\nCamera V vector:"  << std::endl;
     printVec(screenV);
-
+    */
     return true;
 }
 
@@ -87,13 +97,15 @@ void Rmake::_loop(){
 }
 void Rmake::_render()
 {
-    SDL_RenderClear(renderer);
+    /*(SDL_RenderClear(renderer);
 
     p_scene.render(img);
 
     img.display();
 
-    SDL_RenderPresent(renderer);
+    SDL_RenderPresent(renderer);*/
+
+
 }
 void Rmake::_exit(){
     SDL_DestroyRenderer(renderer);

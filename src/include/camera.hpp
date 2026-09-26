@@ -19,7 +19,7 @@ namespace SRT{
         void setAspect(double newAspect);
 
         //return parameters
-        SVec<double>GetPosition();
+        SVec<double> GetPosition();
         SVec<double> GetLook();
         SVec<double> GetUp();
         SVec<double> GetU();
@@ -30,7 +30,7 @@ namespace SRT{
         double GetAspect();
 
         //generate ray
-        ray RayGen (float screen_x, float screen_y);
+        bool RayGen (float screen_x, float screen_y, SRT::ray &camera_ray);
 
         //update camera geometry
         void UpdateCameraGeometry();
