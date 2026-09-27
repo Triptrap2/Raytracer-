@@ -88,7 +88,7 @@ bool SRT::camera::RayGen(float screen_x, float screen_y, SRT::ray &camera_ray){
     SVec<double> screenWorldP1 = m_projectionCentre + (m_projectionScreenU*screen_x);
     SVec<double> screenWorldCoord = screenWorldP1 + (m_projectionScreenV * screen_y);
 
-    //compute ray with point and camera pos
+    //compute ray with points and camera position
     camera_ray.m_point1 = m_cameraPosition;
     camera_ray.m_point2 = screenWorldCoord;
     camera_ray.m_lab = screenWorldCoord - m_cameraPosition;
