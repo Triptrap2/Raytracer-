@@ -21,6 +21,22 @@ bool SRT::sphereobj::test_int(const SRT::ray &raycast, SVec<double>&point_of_int
     double testint = (b*b) - 4.0 *c;
 
     if(testint > 0.0){
+        double sqrtnum = sqrtf(testint);
+        double t1 = (-b + sqrtnum) / 2.0;
+        double t2 = (-b - sqrtnum)/2.0;
+
+        //if t1 or t2 are neg then its behind cam
+        if(t1 < 0.0 || t2 < 0.0){
+            return false;
+        }else{
+            //calc which intersectopm point is close to cam
+            if(t1 < t2){
+                point_of_int = raycast.m_point1 + (vhat * t1);
+            }
+            else{
+                point_of_int = raycast.m_point1 + (vhat * t2);
+            }
+        }
         return true;
     }else{
         return false;

@@ -38,12 +38,22 @@ bool scene::render(L_image &img){
 
             //if valid change color to red
             if(intvalid){
-                img.pixel(x, y, 255.0,0.0,0.0);
+                //dist between cam and intersection point
+                double dist = (point_of_int - camera.m_point1).norm();
+                if(dist > mxDist){
+                    mxDist = dist;
+                }
+                if(dist < mnDist){
+                    mnDist = dist;
+                }
+                img.pixel(x, y, 255.0 - ((dist-9.0)/0.94605) * 255.0, 0.0,0.0);
             }else{
                 img.pixel(x,y,0.0,0.0,0.0);
             }
         }
     }
+    std::cout << "Min Distance: " << mnDist << std::endl;
+    std::cout << "Max Distance: " << mxDist << std::endl;
     return true;
 }
 
