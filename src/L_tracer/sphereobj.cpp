@@ -29,13 +29,17 @@ bool SRT::sphereobj::test_int(const SRT::ray &raycast, SVec<double>&point_of_int
         if(t1 < 0.0 || t2 < 0.0){
             return false;
         }else{
-            //calc which intersectopm point is close to cam
+            //calc which intersection point is close to cam
             if(t1 < t2){
                 point_of_int = raycast.m_point1 + (vhat * t1);
             }
             else{
                 point_of_int = raycast.m_point1 + (vhat * t2);
             }
+
+            //calc locNormal 
+            locNormal = point_of_int;
+            locNormal.Normalize();
         }
         return true;
     }else{

@@ -7,6 +7,14 @@ scene::scene(){
     t_camera.setHsize(0.25);
     t_camera.setAspect(16.0/9.0);
     t_camera.UpdateCameraGeometry();
+
+    m_obj.push_back(std::make_shared<SRT::sphereobj>(SRT::sphereobj()));
+
+    //create light source
+
+    m_light.push_back(std::make_shared<SRT::lightpoint> (SRT::lightpoint()));
+    m_light.at(0) -> m_loc = SVec<double> {std::vector<double> {5.0,-10.0,-5.0}};
+    m_light.at(0)-> m_color  = SVec<double>{std::vector<double> {255.0,255.0,255.0}};
 }
 
 bool scene::render(L_image &img){
@@ -32,23 +40,39 @@ bool scene::render(L_image &img){
 
             //ray generation for pixel
             t_camera.RayGen(normX, normY, camera);
-
+            
+            //test intersection for all obj in scene
+            for(auto currentobj : m_obj){
+                bool intvalid = currentobj -> test_int(camera, point_of_int, locNormal, locColor);
+                //if valid change color to red
+                if(intvalid){
+                    //hardcoded light source
+                    double intensity;
+                    SVec<double> color {3};
+                    bool validlight = false;
+                    for(auto currlight : m_light){
+                        validlight = currlight -> calclight(point_of_int, locNormal, m_obj, currentobj, color, intensity);
+                    }
+                    //dist between cam and intersection point
+                    double dist = (point_of_int - camera.m_point1).norm();
+                    if(dist > mxDist){
+                        mxDist = dist;
+                    }
+                    if(dist < mnDist){
+                        mnDist = dist;
+                    }
+                    /*img.pixel(x, y, 255.0 - ((dist-9.0)/0.94605) * 255.0, 0.0,0.0);
+                    }else{
+                        img.pixel(x,y,0.0,0.0,0.0);
+                    }*/
+                    if(validlight){
+                        img.pixel(x,y,255.0*intensity, 0.0,0.0);
+                    }else{
+                        img.pixel(x,y,0.0,0.0,0.0);
+                    }
+                }
             //test for valid intersection
-            bool intvalid = t_sphere.test_int(camera, point_of_int, locNormal, locColor);
-
-            //if valid change color to red
-            if(intvalid){
-                //dist between cam and intersection point
-                double dist = (point_of_int - camera.m_point1).norm();
-                if(dist > mxDist){
-                    mxDist = dist;
-                }
-                if(dist < mnDist){
-                    mnDist = dist;
-                }
-                img.pixel(x, y, 255.0 - ((dist-9.0)/0.94605) * 255.0, 0.0,0.0);
-            }else{
-                img.pixel(x,y,0.0,0.0,0.0);
+            //bool intvalid = t_sphere.test_int(camera, point_of_int, locNormal, locColor);
             }
         }
     }
