@@ -81,5 +81,5 @@ Uint32 L_image::convert_color(
     Uint8 g = static_cast<Uint8>(green);
     Uint8 b = static_cast<Uint8>(blue);
 
-    return (255u << 24) |(b << 16) |(g << 8) |r;
+    return (r << 24) | (g << 16) | (b << 8) | 255u;
 }

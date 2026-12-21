@@ -3,6 +3,7 @@
 
 #include "baseobj.hpp"
 #include "vector.h"
+#include "gtransform.hpp"
 
 namespace SRT{
     class sphereobj : public baseobj{
@@ -15,7 +16,7 @@ namespace SRT{
 
             //override func to test intersections
 
-            virtual bool test_int(const SRT::ray &raycast, SVec<double> &point_of_int, SVec<double> &locNormal, SVec<double> &locColor);
+            virtual bool test_int(const SRT::ray &raycast, SVec<double> &point_of_int, SVec<double> &locNormal, SVec<double> &locColor) override;
 
     };
 }

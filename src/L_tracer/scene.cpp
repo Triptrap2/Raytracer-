@@ -8,8 +8,24 @@ scene::scene(){
     t_camera.setAspect(16.0/9.0);
     t_camera.UpdateCameraGeometry();
 
+    //create sphere
+    m_obj.push_back(std::make_shared<SRT::sphereobj>(SRT::sphereobj()));
+    m_obj.push_back(std::make_shared<SRT::sphereobj>(SRT::sphereobj()));
     m_obj.push_back(std::make_shared<SRT::sphereobj>(SRT::sphereobj()));
 
+    //modify objects
+    SRT::gtfm test1, test2, test3;
+    test1.set_tfm(SVec<double>{std::vector<double>{-1.5,0.0,0.0}}, SVec<double>{std::vector<double>{0.0,0.0,0.0}},SVec<double>{std::vector<double>{0.5,0.5,0.75}});
+    test2.set_tfm(SVec<double>{std::vector<double>{0.0,0.0,0.0}}, SVec<double>{std::vector<double>{0.0,0.0,0.0}},SVec<double>{std::vector<double>{0.75,0.75,0.75}});
+    test3.set_tfm(SVec<double>{std::vector<double>{1.5,0.0,0.0}}, SVec<double>{std::vector<double>{0.0,0.0,0.0}},SVec<double>{std::vector<double>{0.5,0.33,0.75}});
+
+    m_obj.at(0) -> SetTransformMatrix(test1);
+    m_obj.at(1) -> SetTransformMatrix(test2);
+    m_obj.at(2) -> SetTransformMatrix(test3);
+
+    m_obj.at(0) -> s_baseColor = SVec<double>{std::vector<double>{0.0,0.0,225.0}};
+    m_obj.at(1) -> s_baseColor = SVec<double>{std::vector<double>{0.0,128.0,0.0}};
+    m_obj.at(2) -> s_baseColor = SVec<double>{std::vector<double>{255.0,0.0,0.0}};
     //create light source
 
     m_light.push_back(std::make_shared<SRT::lightpoint> (SRT::lightpoint()));
@@ -66,7 +82,8 @@ bool scene::render(L_image &img){
                         img.pixel(x,y,0.0,0.0,0.0);
                     }*/
                     if(validlight){
-                        img.pixel(x,y,255.0*intensity, 0.0,0.0);
+                        //img.pixel(x,y,255.0*intensity, 0.0,0.0);
+                        img.pixel(x,y,locColor.GetElement(0) * intensity, locColor.GetElement(1) * intensity, locColor.GetElement(2)* intensity);
                     }else{
                         img.pixel(x,y,0.0,0.0,0.0);
                     }
